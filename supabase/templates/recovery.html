@@ -1,0 +1,9 @@
+<h2>Reset your CCMGS password</h2>
+<p>Click the button below to choose a new password. The link works once and expires soon.</p>
+<p>
+  <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password"
+     style="display:inline-block;padding:10px 16px;background:#24467f;color:#ffffff;text-decoration:none;border-radius:6px">
+    Reset password
+  </a>
+</p>
+<p>If you did not ask for this, you can ignore this email. Your password stays the same.</p>

@@ -1,0 +1,9 @@
+<h2>Confirm your email change</h2>
+<p>Someone asked to change the CCMGS email from {{ .Email }} to {{ .NewEmail }}.</p>
+<p>
+  <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email_change&next=/account"
+     style="display:inline-block;padding:10px 16px;background:#24467f;color:#ffffff;text-decoration:none;border-radius:6px">
+    Confirm change
+  </a>
+</p>
+<p>If this was not you, do not click the link and tell a Master Admin.</p>
