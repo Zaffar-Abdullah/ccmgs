@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/*
+  CCMGS design tokens. Change the brand palette HERE ONLY.
+  These are neutral placeholders until the team's palette reference is approved.
+*/
+@theme {
+  --color-background: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f3f6;
+  --color-foreground: #1b2330;
+  --color-muted-foreground: #5b6677;
+  --color-border: #dde2ea;
+  --color-ring: #2f5aa8;
+
+  --color-primary: #24467f;
+  --color-primary-hover: #1c3866;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #e8eef8;
+  --color-accent-foreground: #1c3866;
+
+  --color-success: #1f7a4d;
+  --color-success-soft: #e6f4ec;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fbf1dc;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-info: #1d5fa3;
+  --color-info-soft: #e7f0fa;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --font-sans: "Inter", "Segoe UI", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
