@@ -1,5 +1,5 @@
 -- CCMGS foundation: extensions, private schema and shared helpers.
--- Owner: Shamme. Applies first.
+-- Applies first.
 
 create schema if not exists extensions;
 create extension if not exists citext with schema extensions;

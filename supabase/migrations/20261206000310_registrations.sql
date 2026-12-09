@@ -1,4 +1,4 @@
--- Event registration with capacity, waitlist and promotion. Owner: Zaffar.
+-- Event registration with capacity, waitlist and promotion.
 
 create table public.event_registrations (
   id uuid primary key default gen_random_uuid(),

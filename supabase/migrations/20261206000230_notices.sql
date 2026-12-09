@@ -1,4 +1,4 @@
--- Club and platform notices with read tracking. Owner: Abdulla.
+-- Club and platform notices with read tracking.
 
 create table public.notices (
   id uuid primary key default gen_random_uuid(),

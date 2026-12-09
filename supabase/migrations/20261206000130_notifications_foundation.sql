@@ -1,5 +1,5 @@
 -- Notification foundation: types, in-app notifications, preferences, email outbox.
--- Owner: Shamme (foundation). Zaffar owns the notification center UI and email delivery.
+-- The notification center and email delivery are added in 20261206000340.
 
 create table public.notification_types (
   code text primary key check (code ~ '^[a-z_]+\.[a-z_]+$'),

@@ -1,4 +1,4 @@
--- Venues (with overlap prevention) and events. Owner: Zaffar.
+-- Venues (with overlap prevention) and events.
 
 insert into public.notification_types (code, module, description, is_critical, email_default) values
   ('event.published', 'events', 'A new event was published in your club', false, false),

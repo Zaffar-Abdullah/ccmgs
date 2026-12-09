@@ -1,4 +1,4 @@
--- Audit log (append-only) and rate limiting. Owner: Shamme.
+-- Audit log (append-only) and rate limiting.
 
 create table public.audit_logs (
   id bigint generated always as identity primary key,

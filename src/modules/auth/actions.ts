@@ -27,7 +27,7 @@ export async function signUpAction(_prev: ActionState, formData: FormData): Prom
   });
   if (!parsed.success) return fromZodError(parsed.error);
   const supabase = await createClient();
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: { emailRedirectTo: siteUrl("/auth/confirm?next=/account") },
@@ -40,6 +40,10 @@ export async function signUpAction(_prev: ActionState, formData: FormData): Prom
     if (/password/i.test(error.message)) return fail(error.message);
     return fail("Sign-up failed. Please check your email address and try again.");
   }
+  // With email confirmation turned off in Supabase, sign-up returns a session and the
+  // student goes straight to the profile form; an administrator still approves the account.
+  // If confirmation is turned back on, there is no session yet and the check-email page explains the next step.
+  if (data.session) redirect("/account");
   redirect(`/check-email?email=${encodeURIComponent(parsed.data.email)}`);
 }
 

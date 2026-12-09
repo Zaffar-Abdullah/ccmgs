@@ -1,4 +1,4 @@
--- Event certificates: issue, revoke, reissue, public verification. Owner: Zaffar.
+-- Event certificates: issue, revoke, reissue, public verification.
 
 create sequence public.certificate_no_seq;
 

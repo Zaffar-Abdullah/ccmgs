@@ -6,8 +6,8 @@ export function PageHeader({ title, description, actions }: { title: string; des
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-2xl font-semibold text-foreground">{title}</h1>
-        {description ? <p className="mt-1 text-sm text-muted-foreground">{description}</p> : null}
+        <h1 className="font-display text-[1.75rem] font-bold leading-tight text-foreground">{title}</h1>
+        {description ? <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">{description}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
     </div>
@@ -16,10 +16,10 @@ export function PageHeader({ title, description, actions }: { title: string; des
 
 export function Card({ title, children, className, actions }: { title?: string; children: ReactNode; className?: string; actions?: ReactNode }) {
   return (
-    <section className={cn("rounded-[var(--radius-lg)] border border-border bg-surface p-5", className)}>
+    <section className={cn("rounded-[var(--radius-lg)] border border-border bg-surface p-5 shadow-[0_1px_0_rgba(12,42,37,0.04)]", className)}>
       {title || actions ? (
         <div className="mb-4 flex items-center justify-between gap-2">
-          {title ? <h2 className="text-base font-semibold text-foreground">{title}</h2> : <span />}
+          {title ? <h2 className="font-display text-base font-semibold text-foreground">{title}</h2> : <span />}
           {actions}
         </div>
       ) : null}
@@ -74,7 +74,7 @@ export function Alert({ tone = "info", title, children }: { tone?: "info" | "war
 export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="rounded-[var(--radius-lg)] border border-dashed border-border bg-surface p-8 text-center">
-      <p className="font-medium text-foreground">{title}</p>
+      <p className="font-display text-base font-semibold text-foreground">{title}</p>
       {children ? <div className="mt-1 text-sm text-muted-foreground">{children}</div> : null}
       {action ? <div className="mt-4">{action}</div> : null}
     </div>
@@ -85,7 +85,7 @@ export function Stat({ label, value, hint }: { label: string; value: number | st
   return (
     <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-4">
       <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-foreground">{value}</p>
+      <p className="mt-1 font-display text-3xl font-bold tabular-nums text-foreground">{value}</p>
       {hint ? <p className="mt-1 text-xs text-muted-foreground">{hint}</p> : null}
     </div>
   );
@@ -95,7 +95,7 @@ export function Table({ head, children, empty }: { head: string[]; children: Rea
   return (
     <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-border bg-surface">
       <table className="min-w-full divide-y divide-border text-sm">
-        <thead className="bg-surface-muted">
+        <thead className="bg-surface-muted/70">
           <tr>
             {head.map((h) => (
               <th key={h} scope="col" className="px-4 py-2 text-left font-medium text-muted-foreground">

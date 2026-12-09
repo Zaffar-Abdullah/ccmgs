@@ -1,4 +1,4 @@
--- Moderator appointment and explicit, club-scoped permission grants. Owner: Abdulla.
+-- Moderator appointment and explicit, club-scoped permission grants.
 
 create or replace function app.validate_delegable_codes(p_codes text[])
 returns text[]

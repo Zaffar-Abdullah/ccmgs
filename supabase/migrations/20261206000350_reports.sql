@@ -1,4 +1,4 @@
--- Reports and KPIs computed from live data, plus permission-checked CSV exports. Owner: Zaffar.
+-- Reports and KPIs computed from live data, plus permission-checked CSV exports.
 -- Every number here is a query over real tables; nothing is stored or hardcoded.
 
 create or replace function public.platform_report()

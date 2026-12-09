@@ -1,4 +1,4 @@
--- Club meetings with attendance, and tasks with assignment and status history. Owner: Abdulla.
+-- Club meetings with attendance, and tasks with assignment and status history.
 
 create table public.club_meetings (
   id uuid primary key default gen_random_uuid(),

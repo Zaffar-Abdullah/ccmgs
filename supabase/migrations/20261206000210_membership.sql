@@ -1,4 +1,4 @@
--- Membership applications and memberships (multi-club). Owner: Abdulla.
+-- Membership applications and memberships (multi-club).
 
 insert into public.notification_types (code, module, description, is_critical, email_default) values
   ('membership.application_received', 'clubs', 'A student applied to your club', false, false),
