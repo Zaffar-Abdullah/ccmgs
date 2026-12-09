@@ -1,20 +1,20 @@
 import { expect, test } from "@playwright/test";
-import { signIn, signUpAndConfirm, uniqueEmail } from "../fixtures/auth";
+import { signIn, signUp, TEST_PASSWORD, uniqueEmail } from "../fixtures/auth";
 
-// Requires: npx supabase start (local inbox + example.edu allowed by the seed).
+// Requires: npx supabase start (example.edu is allowed by the seed).
 test.describe("account lifecycle", () => {
   test("a disallowed email domain cannot sign up", async ({ page }) => {
     await page.goto("/signup");
     await page.getByLabel("University email").fill(`someone.${Date.now()}@gmail.com`);
-    await page.getByLabel("Password", { exact: true }).fill("e2eTestPassword2026");
-    await page.getByLabel("Confirm password").fill("e2eTestPassword2026");
+    await page.getByLabel("Password", { exact: true }).fill(TEST_PASSWORD);
+    await page.getByLabel("Confirm password").fill(TEST_PASSWORD);
     await page.getByRole("button", { name: "Create account" }).click();
     await expect(page.getByRole("alert")).toContainText("university email");
   });
 
-  test("sign up, confirm by email, complete profile, then wait for approval", async ({ page }) => {
+  test("sign up, complete profile, then wait for approval", async ({ page }) => {
     const email = uniqueEmail("student");
-    await signUpAndConfirm(page, email);
+    await signUp(page, email);
     await expect(page.getByText("Complete your profile")).toBeVisible();
 
     await page.getByLabel("Full name").fill("Test Student");
@@ -30,15 +30,12 @@ test.describe("account lifecycle", () => {
     await expect(page).toHaveURL(/\/account/);
   });
 
-  test("an unconfirmed user cannot sign in", async ({ page }) => {
-    const email = uniqueEmail("unconfirmed");
-    await page.goto("/signup");
-    await page.getByLabel("University email").fill(email);
-    await page.getByLabel("Password", { exact: true }).fill("e2eTestPassword2026");
-    await page.getByLabel("Confirm password").fill("e2eTestPassword2026");
-    await page.getByRole("button", { name: "Create account" }).click();
+  test("a new account can sign in again but stays on the profile page until approved", async ({ page, context }) => {
+    const email = uniqueEmail("returning");
+    await signUp(page, email);
+    await context.clearCookies();
     await signIn(page, email);
-    await expect(page.getByRole("alert")).toContainText("confirm your email");
+    await expect(page).toHaveURL(/\/account/);
   });
 
   test("signed-out visitors are redirected from private pages", async ({ page }) => {
