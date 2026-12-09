@@ -21,7 +21,7 @@
 -- finished events back in time after their check-ins were recorded.
 -- =====================================================================================
 
-select set_config('ccmgs.demo_password', 'demopass', false);
+select set_config('ccmgs.demo_password', 'CHANGE_ME', false);
 
 -- Acts as a given user for the functions that follow (what a signed-in request does).
 create or replace function pg_temp.demo_as(p_user uuid) returns void language plpgsql as $$
