@@ -23,9 +23,12 @@
     "check": "npm run typecheck && npm run lint && npm run test"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.1",
+    "@fontsource-variable/public-sans": "5.3.1",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.0",
     "jsqr": "1.4.0",
+    "lucide-react": "1.89.0",
     "next": "16.5.0",
     "pdf-lib": "1.17.1",
     "qrcode": "1.5.4",
