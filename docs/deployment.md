@@ -120,7 +120,7 @@ The function only works while there is no admin yet; after that, admins are gran
 
 ## 4. Backups and recovery
 
-- Free Supabase projects have daily backups for a short period only. Before demos and before
+- Free Supabase projects have daily backups for a short period only. Before presentations and before
   each `db push`, export a dump: `npx supabase db dump --data-only -f backup.sql` (keep it out of git).
 - Migrations are the source of truth. Never edit tables by hand in the dashboard; write a new migration.
 - To roll back an app release, use Vercel → Deployments → "Promote" on the previous deployment.

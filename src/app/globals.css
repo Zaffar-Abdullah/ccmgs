@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
-  CCMGS design tokens. Change the brand palette HERE ONLY.
-  These are neutral placeholders until the team's palette reference is approved.
+  CCMGS design tokens. All colors, radii and fonts are defined here,
+  so the palette can be changed in one place.
 */
 @theme {
   --color-background: #f7f8fa;

@@ -1,4 +1,4 @@
--- Group chat: channels, messages, reports, mutes, realtime authorization. Owner: Abdulla.
+-- Group chat: channels, messages, reports, mutes, realtime authorization.
 -- Access is DERIVED from membership/roles (no copied member lists), see ADR-11.
 
 insert into public.notification_types (code, module, description, is_critical, email_default) values

@@ -1,4 +1,4 @@
--- Notification center functions, email outbox processing, scheduled jobs. Owner: Zaffar.
+-- Notification center functions, email outbox processing, scheduled jobs.
 
 create table public.job_runs (
   id bigint generated always as identity primary key,

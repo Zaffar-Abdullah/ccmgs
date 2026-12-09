@@ -1,5 +1,4 @@
 -- Accounts: platform settings, allowed domains, profiles, Master Admins.
--- Owner: Shamme.
 
 create table public.platform_settings (
   id smallint primary key default 1 check (id = 1),

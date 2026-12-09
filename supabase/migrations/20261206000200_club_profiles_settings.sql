@@ -1,5 +1,5 @@
 -- Club profile and settings (editable by the Club Head), logo storage, public directory.
--- Owner: Abdulla. Builds on Shamme's clubs and permission helpers.
+-- Builds on the clubs and permission helpers from 20261206000150.
 
 create table public.club_profiles (
   club_id uuid primary key references public.clubs (id) on delete restrict,

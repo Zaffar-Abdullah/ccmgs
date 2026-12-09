@@ -1,5 +1,5 @@
 -- Account lifecycle functions, settings, domains, Master Admin management, bootstrap.
--- Owner: Shamme. All callers are identified by auth.uid(); no role comes from the client.
+-- All callers are identified by auth.uid(); no role comes from the client.
 
 -- Student completes or edits their profile; moves incomplete/rejected -> pending_approval.
 create or replace function public.complete_profile(

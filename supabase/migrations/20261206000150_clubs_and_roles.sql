@@ -1,5 +1,5 @@
 -- Clubs, permission catalog, club-scoped role assignments, governance functions.
--- Owner: Shamme. Abdulla's Moderator workflow builds on these tables.
+-- The Moderator workflow (20261206000220) builds on these tables.
 
 create table public.clubs (
   id uuid primary key default gen_random_uuid(),

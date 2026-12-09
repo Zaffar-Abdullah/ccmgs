@@ -1,4 +1,4 @@
--- QR check-in, attendance and post-event feedback. Owner: Zaffar.
+-- QR check-in, attendance and post-event feedback.
 
 create table public.event_attendance (
   id uuid primary key default gen_random_uuid(),

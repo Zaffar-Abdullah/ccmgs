@@ -47,7 +47,7 @@ its test rows with a random run id; `npx supabase db reset` clears them.
 
 Emails in local tests go to the local Mailpit inbox (`http://localhost:54324`). Nothing is sent to real people.
 
-## Manual test script for the demo
+## Manual acceptance test
 
 Use three browser profiles: **Admin**, **Club Head**, **Student**.
 
