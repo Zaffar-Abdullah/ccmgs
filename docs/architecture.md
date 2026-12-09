@@ -90,7 +90,7 @@ the token signature, instead of trusting cookie contents.
   Broadcasts carry only ids; message text is read through RLS.
 - Moderation: members report messages, moderators resolve reports and can mute a user for a set time.
   Text of deleted messages is cleared after 30 days.
-- Meetings record attendance; tasks keep a full status history written by a trigger.
+- Meetings record attendance; every task status change is written to a history table by the same function that changes it.
 
 ### Events, attendance and certificates
 

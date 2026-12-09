@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/brand/ccmgs-mark.svg" alt="CCMGS logo" width="88" height="88" />
+
 # CCMGS
 ### Campus Club Management & Governance System
 
@@ -11,9 +13,14 @@ to events, QR check-in and verifiable certificates — with every rule enforced 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-336791?logo=postgresql&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 
-**Live:** [ccmgs.vercel.app](https://ccmgs.vercel.app)
+**Live:** [ccmgs.vercel.app](https://ccmgs.vercel.app) · **Demo guide:** [English](docs/walkthrough.md) / [বাংলা](docs/walkthrough.bn.md)
 
 </div>
+
+<p align="center">
+  <img src="docs/assets/screenshot-landing.png" alt="CCMGS landing page with the sign-up to certificate flow and a certificate check form" width="49%" />
+  <img src="docs/assets/screenshot-sign-in.png" alt="CCMGS sign-in page" width="49%" />
+</p>
 
 ---
 
@@ -48,7 +55,7 @@ certificates cannot be checked. CCMGS brings these into one system with clear ro
 
 | Role | What they can do |
 |---|---|
-| **Student** | Sign up with a university email · apply to clubs · read notices · chat with their club · register for events (automatic waitlist when full) · show a QR ticket · give feedback · download and share certificates |
+| **Student** | Sign up with a university email (approved by an admin) · apply to clubs · read notices · chat with their club · register for events (automatic waitlist when full) · show a QR ticket · give feedback · download and share certificates |
 | **Club Head** | Review applications · manage members · appoint Moderators and choose their permissions · post notices · plan meetings and tasks · create and publish events · run QR check-in · issue certificates · view club reports and export CSV |
 | **Moderator** | Only the permissions the Head delegates (for example notices, chat moderation, check-in) |
 | **Master Admin** | Approve accounts · create clubs and appoint Heads · manage venues and allowed email domains · view platform reports, system health and the audit log |
@@ -101,12 +108,18 @@ cp .env.example .env.local     # then paste the local keys printed by `supabase 
 npm run dev                    # http://localhost:3000
 ```
 
-Local emails appear at http://localhost:54324. To create the first admin, sign up with an
-`@example.edu` address, confirm it from the inbox, then run in the local SQL editor (http://localhost:54323):
+To create the first admin, sign up with an
+`@example.edu` address, complete the profile, then run in the local SQL editor (http://localhost:54323):
 
 ```sql
 select app.bootstrap_master_admin('you@example.edu');
 ```
+
+### Demo data
+
+`supabase/seeds/demo/demo_data.sql` adds a clearly labelled, fictional data set — three clubs, thirteen
+accounts, events with check-ins, certificates and a waitlist — for demonstrations. Set a password on its
+first line, then run it once in the SQL editor. The [walkthrough](docs/walkthrough.md) uses it step by step.
 
 ## Tests
 
@@ -125,7 +138,8 @@ bash scripts/load/registration-race.sh 30 10    # concurrency test
 | [Architecture](docs/architecture.md) | System overview, request flow, how each module works |
 | [Metrics](docs/metrics.md) | Definitions of every KPI in the reports |
 | [Testing](docs/testing.md) | Test layers and the manual acceptance test |
-| [Deployment](docs/deployment.md) | Supabase and Vercel setup, scheduled jobs, backups |
+| [Deployment](docs/deployment.md) | Supabase and Vercel setup, scheduled jobs, demo data, updates, backups |
+| [Walkthrough](docs/walkthrough.md) · [বাংলা](docs/walkthrough.bn.md) | A to Z demonstration script with narration |
 
 ## Project structure
 
@@ -137,7 +151,8 @@ src/modules/           feature code: actions, queries and components per module
 src/lib/               Supabase clients, auth helpers, formatting
 tests/e2e/             Playwright browser tests
 scripts/load/          concurrency load test
-docs/                  project documentation
+docs/                  project documentation and screenshots
+public/brand/          logo files
 ```
 
 ## Security

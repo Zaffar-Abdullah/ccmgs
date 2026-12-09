@@ -26,11 +26,20 @@ Every secret stays in the Supabase dashboard, Vercel environment settings or you
 |---|---|
 | Site URL | `https://<your-vercel-domain>` |
 | Redirect URLs | `https://<your-vercel-domain>/**` and `http://localhost:3000/**` |
-| Email confirmations | On |
+| Sign In / Providers → **Confirm email** | **Off** |
 | Hooks → Before User Created | Postgres function `app.hook_check_email_domain` |
-| Email templates | Copy the three files in `supabase/templates/` into Confirm signup, Reset password and Change email |
 
 The hook rejects sign-ups from domains that are not in the allowed list, so it must be turned on.
+
+**Why email confirmation is off.** Supabase's built-in mailer sends only a few emails per hour and its
+confirmation link must be opened in the same browser that signed up, which made sign-up unreliable.
+With confirmation off, sign-up signs the student in and opens the profile form straight away. Access is
+still controlled: only university email domains can register, and a Master Admin approves every account
+before it can use the system.
+
+To turn confirmation back on later (for example after setting up custom SMTP in 1.2), switch
+**Confirm email** on and copy the three files in `supabase/templates/` into the Confirm signup,
+Reset password and Change email templates. The app supports both modes without code changes.
 
 ### 1.2 SMTP for Auth emails (Dashboard → Authentication → SMTP)
 
@@ -80,7 +89,7 @@ Check it works: **Admin → System health** shows each job run, and failed email
 ### 1.4 First Master Admin
 
 Nobody can approve accounts until one admin exists. Sign up normally with your university email,
-confirm the email, complete the profile, then run in the SQL editor:
+complete the profile, then run in the SQL editor:
 
 ```sql
 select app.bootstrap_master_admin('your.name@your-university.edu');
@@ -88,6 +97,22 @@ select app.bootstrap_master_admin('your.name@your-university.edu');
 
 The function only works while there is no admin yet; after that, admins are granted from
 **Admin → Accounts** and every grant is written to the audit log.
+
+### 1.5 Demo data (optional)
+
+For a demonstration, load the fictional data set in `supabase/seeds/demo/demo_data.sql`:
+
+1. Open the file, replace `CHANGE_ME` on the `set_config` line with a password of at least 8 characters.
+   Every demo account will use it. Do not commit it; share it with your team privately.
+2. Paste the whole file into the SQL editor and press **Run**. It needs the Master Admin from 1.4.
+3. The result shows `CCMGS demo data loaded: 13 accounts, 3 clubs, 5 events, 8 certificates.`
+
+The accounts, clubs and events it creates are listed in [walkthrough.md](walkthrough.md). Everything uses
+the reserved domain `demo.ccmgs.test` and student IDs starting with `DEMO-`, and no email is sent to those
+addresses. The file stops without changes if the demo data is already present.
+
+Demo records cannot be removed cleanly afterwards, because the audit log is append-only by design. Load them
+into the project you use for demonstrations, not into a project with real student data.
 
 ## 2. Vercel
 
@@ -112,13 +137,24 @@ The function only works while there is no admin yet; after that, admins are gran
 ## 3. Checklist after the first deploy
 
 - [ ] Sign-up with a non-university address is rejected.
-- [ ] The confirmation email arrives and its link opens `/auth/confirm` on the live domain.
-- [ ] The Master Admin can open `/admin` and approve a second account.
+- [ ] Sign-up with a university address opens the profile form at once.
+- [ ] A submitted profile waits on `/account` until the Master Admin approves it in **Admin → Accounts**.
 - [ ] `curl -X POST https://<domain>/api/jobs/email-outbox` returns 401.
 - [ ] **Admin → System health** shows an `email-outbox` run within 5 minutes.
 - [ ] `/verify/<code>` of an issued certificate says "valid" in a private browser window.
 
-## 4. Backups and recovery
+## 4. Updating an existing deployment
+
+Vercel redeploys automatically whenever a pull request is merged into `main`. After merging:
+
+1. Wait for the deployment to show **Ready** in Vercel → Deployments.
+2. If the pull request added new files to `supabase/migrations/`, apply them: `npx supabase db push`, or
+   run each new file in the SQL editor in name order.
+3. If the pull request changed settings described in this guide (for example **Confirm email**), change
+   them in the Supabase dashboard as well.
+4. Open the live site in a private window and run the checklist in section 3.
+
+## 5. Backups and recovery
 
 - Free Supabase projects have daily backups for a short period only. Before presentations and before
   each `db push`, export a dump: `npx supabase db dump --data-only -f backup.sql` (keep it out of git).

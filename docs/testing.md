@@ -40,18 +40,18 @@ its test rows with a random run id; `npx supabase db reset` clears them.
 
 | Folder | Owner | Flows |
 |---|---|---|
-| `auth/` | Shamme | wrong domain rejected, sign-up → confirm → profile → waiting for approval, unconfirmed sign-in refused |
+| `auth/` | Shamme | wrong domain rejected, sign-up → profile → waiting for approval, returning user kept on the profile page until approved |
 | `clubs/` | Abdulla | public directory, unknown club 404, workspace needs sign-in |
 | `events/` | Zaffar | certificate verify form, events need sign-in |
 | `security/` | Zaffar | job route refuses without secret, export/admin redirect, security headers |
 
-Emails in local tests go to the local Mailpit inbox (`http://localhost:54324`). Nothing is sent to real people.
+Email confirmation is off (see [deployment.md](deployment.md#11-auth-settings-dashboard--authentication)), so the browser tests need no inbox. Nothing is sent to real people.
 
 ## Manual acceptance test
 
 Use three browser profiles: **Admin**, **Club Head**, **Student**.
 
-1. Student signs up → confirms email → completes profile → sees "waiting for approval".
+1. Student signs up → completes profile → sees "waiting for approval".
 2. Admin approves the student and creates a club with the Head.
 3. Student applies to the club; Head approves; student appears in Members.
 4. Head appoints a Moderator with only "notices" permission; Moderator can post a notice but not open Applications.
